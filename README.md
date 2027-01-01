@@ -2,152 +2,90 @@
   <img src="wingerdash.jpg" alt="Winger Dash" width="200" style="border-radius: 28px;">
 </p>
 
-<h1 align="center">Winger Dash Launcher</h1>
+<h1 align="center">Winger Dash Launcher — Linux</h1>
 
 <p align="center">
-  Официальный лаунчер для Windows в стиле <b>Material Expressive 3</b>: тёмная тема, плавные анимации, установка игры в один клик.
+  The Winger Dash (WDPS) launcher for <b>Linux</b>: installs the game and runs it through <b>Proton</b>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/WingerOpenSource/windows/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/WingerOpenSource/windows?style=for-the-badge&label=release&color=5CDDB4"></a>
-  <a href="https://github.com/WingerOpenSource/windows/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/WingerOpenSource/windows/build.yml?style=for-the-badge&label=build"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/WingerOpenSource/windows?style=for-the-badge&color=5CDDB4"></a>
+  <b>English</b> · <a href="README.ru.md">Русский</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/WingerOpenSource/linux/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/WingerOpenSource/linux?style=for-the-badge&label=release&color=5CDDB4"></a>
+  <a href="https://github.com/WingerOpenSource/linux/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/WingerOpenSource/linux/build.yml?style=for-the-badge&label=build"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/WingerOpenSource/linux?style=for-the-badge&color=5CDDB4"></a>
   <a href="https://dsc.gg/wdps"><img alt="Discord" src="https://img.shields.io/badge/Discord-dsc.gg%2Fwdps-5865F2?style=for-the-badge&logo=discord&logoColor=white"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/WingerOpenSource/windows/releases/latest"><b>Скачать установщик</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://dsc.gg/wdps"><b>Discord-сервер</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://drive.google.com/file/d/1N-1G2tTZF7wUQYUYJTP9hybLNN_QsaTn/view?usp=sharing"><b>Архив игры</b></a>
-</p>
+Looking for another system? [Windows](https://github.com/WingerOpenSource/windows) · [Android](https://github.com/WingerOpenSource/android)
 
----
+## Install
 
-## Возможности
+1. Download `WingerDashSetup-linux-x64.tar.gz` from the [latest release](https://github.com/WingerOpenSource/linux/releases/latest).
+2. Unpack it and run `WingerDashSetup`.
+3. Start **Winger Dash** from the application menu, press **Install** and pick a disk.
 
-| | |
+The launcher goes to `~/.local/opt/winger-dash-launcher`. To remove it, right-click its menu entry and choose **Uninstall**, or run `WingerDashLauncher --uninstall`. The game, its saves and Proton are kept.
+
+## Proton
+
+Winger Dash is a Windows game, so the launcher runs it through Proton. Plain Wine is never used.
+
+- It looks in Steam (native, Flatpak and Snap), every Steam library and the system folders.
+- It prefers GE-Proton, then Valve's stable releases, then any other build, and takes the newest one.
+- If there is none, it says so and offers to install GE-Proton (about 600 MB to download, 2.5 GB on disk).
+- With [`umu-run`](https://github.com/Open-Wine-Components/umu-launcher) installed, Proton runs inside the Steam Linux Runtime (recommended). Without it, Proton is started directly and needs `python3`.
+- Set `PROTONPATH` to a Proton folder to use that build.
+
+## Settings
+
+| Setting | What it does |
 |---|---|
-| **Кнопка состояния игры** | Справа снизу — одна кнопка, которая сама меняет цвет и действие |
-| **Выбор диска** | При установке можно выбрать любой локальный диск (C:\, D:\ и другие) |
-| **Проверка обновлений** | По центру — версия лаунчера и кнопка проверки обновлений в GitHub Releases |
-| **Флаги запуска** | `-noboarder` и `-fixwindow` включаются переключателями в настройках |
-| **Переустановка на другой диск** | Переносит игру; если перенести не удалось — удаляет старую копию и скачивает заново |
-| **Удаление игры** | Одна кнопка в настройках полностью удаляет файлы игры |
-| **Автозапуск игры** | После установки архив распаковывается, находится `Winger Dash.exe` и игра запускается автоматически |
-| **Установщик** | Отдельный `WingerDashSetup.exe` с пошаговой установкой и плавными переходами |
-| **Аккаунт Winger Dash** | Значок в левом верхнем углу: вход в профиль через сервер дашборда, статистика (демоны, звёзды и другое) и комментарии в профиле |
-| **Копирование данных** | Кнопка «Скопировать» слева снизу — копирует статистику и комментарии профиля в виде текста |
-| **Снег на фоне** | Медленно плавающий снег на заднем плане главного экрана |
-| **Бета-приветствие** | При первом запуске показывается сообщение об участии в бета-сборке |
+| Language | English or Russian. The system language is the default |
+| `-noboarder` | Makes the game window borderless and fullscreen |
+| `-fixwindow` | Only passed to the game: on Linux the window manager controls the window |
+| Install folder | Moves the game to another disk |
+| Delete game | Deletes the game files and keeps the saves |
 
-### Кнопка состояния
+## Files
 
-| Цвет | Надпись | Когда показывается | Действие |
-|:---:|---|---|---|
-| Синяя | **Установить** | Игра ещё не скачана | Открывает выбор диска и устанавливает игру |
-| Жёлтая | **Остановить** | Игра скачивается / распаковывается / переносится | Останавливает загрузку и убирает недокачанное |
-| Зелёная | **Играть** | Игра установлена, но не запущена | Запускает `Winger Dash.exe` с выбранными флагами |
-| Красная | **Остановить** | Игра запущена | Закрывает игру |
+| Path | Contents |
+|---|---|
+| `~/.config/WingerDash/config.json` | Settings |
+| `~/.local/share/Winger Dash` | The game, unless you picked another disk |
+| `~/.local/share/WingerDash/prefix` | Proton prefix with the saves |
+| `~/.local/share/WingerDash/proton` | GE-Proton installed by the launcher |
+| `~/.local/share/WingerDash/proton.log` | Log of the last start |
 
-Рядом с кнопкой во время загрузки показываются этап, процент, объём и скорость.
+## Errors
 
-## Установка
-
-1. Скачайте **`WingerDashSetup.exe`** со страницы [релизов](https://github.com/WingerOpenSource/windows/releases/latest).
-2. Запустите установщик и пройдите шаги: приветствие → выбор папки → установка → готово.
-3. Установщик создаст ярлыки в меню «Пуск» и на рабочем столе, а также запись в «Установка и удаление программ».
-
-Можно обойтись и без установщика: скачайте `WingerDashLauncher.exe` и запустите — настройки сохранятся рядом с файлом (или в `%APPDATA%\WingerDash`).
-
-## Настройки
-
-Открываются кнопкой-шестерёнкой в правом верхнем углу.
-
-### Флаги запуска
-
-- **`-noborder`** *(в запросе также упоминается как `-noboarder`)* — запускать игру в окне без рамок на весь экран.
-- **`-fixwindow`** — чинит окно игры: после Alt+Tab окно не уходит в угол и нормально разворачивается.
-
-Флаги передаются игре в командной строке, а лаунчер дополнительно применяет их к окну `Winger Dash.exe`.
-
-### Папка переустановки
-
-Выберите другой диск и нажмите **«Переустановить»**:
-
-1. Лаунчер попытается перенести файлы игры на новый диск.
-2. Если перенести не удалось (`FAKE_DISC`) — старая копия удаляется, а игра загружается на новый диск заново.
-3. По завершении на экране появится сообщение **«Игра переустановлена на диск X:\»** (или «Игра перемещена на диск X:\»).
-
-### Удаление игры
-
-Кнопка **«Удалить игру»** в настройках (с подтверждением). Удаляет папку игры с диска.
-
-### Интерфейс
-
-В разделе **«Интерфейс»** настроек можно:
-
-- **«Кнопка аккаунта»** — показывать или скрывать значок входа в профиль Winger Dash в левом верхнем углу;
-- **«Снег на фоне»** — включить или выключить медленно падающий снег на заднем плане.
-
-### Аккаунт Winger Dash
-
-Значок аккаунта слева сверху открывает окно входа. Авторизация выполняется через сервер `https://winger.ps.fhgdps.com/dashboard/login/login.php`, затем лаунчер загружает страницу профиля и показывает статистику отдельными плитками (звёзды, демоны, монеты и другое) и комментарии в виде карточек без ответов. Кнопка **«Скопировать»** внутри окна аккаунта копирует все данные профиля в виде текста в буфер обмена.
-
-### Кнопка «Играть» / «Установить»
-
-Справа в кнопке есть стрелка — она открывает список функций. Сейчас в нём есть **RemotePlay** (пока недоступно и отображается серым).
-
-## Ошибки
-
-| Код | Описание | Что делать |
+| Code | Meaning | What to do |
 |---|---|---|
-| `IVALID_SERVER` | Не удалось связаться с сервером и установить игру | Проверить интернет, повторить установку |
-| `FAKE_DISC` | Не удалось переместить файлы на диск | Проверить, что диск доступен для записи и на нём хватает места |
-| `DEL_ERR` | Не удалось удалить игру | Закрыть игру и процессы, использующие файлы, и повторить |
-| `CONNECT_ERR` | Не удалось связаться с localhost | Порт `127.0.0.1:47811` занят другим процессом — перезапустить лаунчер |
+| `IVALID_SERVER` | The game could not be downloaded | Check the connection and try again |
+| `FAKE_DISC` | Files could not be written or moved | Check free space and permissions |
+| `DEL_ERR` | The game could not be deleted | Close the game and try again |
+| `CONNECT_ERR` | Port `127.0.0.1:47811` is used by another program | Close that program and restart the launcher |
+| `LAUNCH_ERR` | The game did not start | See `proton.log` |
+| `PROTON_ERR` | GE-Proton could not be installed | Check the connection and free space |
 
-## Сборка из исходников
+## Build
 
-Проект — Cargo-workspace:
-
-```
-.
-├─ launcher/      лаунчер (Rust + eframe/egui)
-├─ Installer/     установщик (Rust + eframe/egui, встраивает exe лаунчера в payload/)
-├─ ui-common/     общая тема Material Expressive 3, иконки и виджеты
-└─ .github/workflows/build.yml   сборка и релиз через GitHub Actions
-```
-
-Все сборки выполняются в **GitHub Actions** на `windows-latest` (workflow `Build`):
-
-- push в `main` — сборка и загрузка артефактов (`WingerDashLauncher.exe`, `WingerDashSetup.exe`);
-- тег вида `v1.1` — дополнительно публикуется GitHub Release, в который вкладывается только установщик `WingerDashSetup.exe` (лаунчер уже встроен в него).
-
-Локальная сборка (при необходимости):
-
-```powershell
+```bash
 cargo build --release -p winger-dash-launcher
-Copy-Item target/release/WingerDashLauncher.exe Installer/payload/WingerDashLauncher.exe -Force
+cp target/release/WingerDashLauncher Installer/payload/WingerDashLauncher
 cargo build --release -p wdps-installer
 ```
 
-## Ссылки
+Tests run with `cargo test --workspace`. GitHub Actions builds every push to `main` and every pull request; a tag such as `v1.4` also publishes a release.
 
-- **Скачать игру:** https://drive.google.com/file/d/1N-1G2tTZF7wUQYUYJTP9hybLNN_QsaTn/view?usp=sharing
-- **Discord:** https://dsc.gg/wdps
-- **Релизы:** https://github.com/WingerOpenSource/windows/releases
-- **Исходники:** https://github.com/WingerOpenSource/windows
+```
+launcher/    the launcher (Rust, eframe/egui)
+Installer/   the installer, with the launcher embedded from payload/
+ui-common/   shared theme, widgets, translations and desktop entries
+```
 
-## История версий
+## License
 
-- **v1.4** — обновлена ссылка на архив игры; статистика профиля выводится плитками (звёзды, демоны, монеты и другое), комментарии — карточками без ответов; в кнопке «Играть»/«Установить» появилась стрелка со списком функций и недоступным пунктом RemotePlay.
-- **v1.3** — добавлены аккаунт Winger Dash (значок слева сверху, вход через сервер дашборда, статистика и комментарии профиля), кнопка «Скопировать» внизу слева, медленно плавающий снег на фоне, переключатели кнопки аккаунта и снега в настройках, а также приветствие о бета-сборке при первом запуске.
-- **v1.2** — исправлено создание ярлыков в установщике: ярлыки создаются нативно через COM (`IShellLinkW`), русские имена больше не ломаются; ярлык «Удалить Winger Dash» теперь корректно запускает удаление (`--uninstall`); исправлена расшифровка сообщений об ошибках.
-- **v1.1** — исправлена кодировка русского текста в лаунчере и установщике; в релиз вкладывается только установщик.
-- **v1.0** — первый релиз лаунчера и установщика.
-
-## Лицензия
-
-Проект распространяется по лицензии [GNU GPL v3](LICENSE).
+[GNU GPL v3](LICENSE). Based on the [Windows launcher](https://github.com/WingerOpenSource/windows).
