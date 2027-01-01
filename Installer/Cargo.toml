@@ -1,0 +1,16 @@
+[package]
+name = "wdps-installer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Winger Dash launcher installer (Material Expressive 3)"
+
+[[bin]]
+name = "WingerDashSetup"
+path = "src/main.rs"
+
+[dependencies]
+wdps-ui = { path = "../ui-common" }
+eframe = "0.32.3"
+egui = "0.32.3"
+rfd = "0.15"
